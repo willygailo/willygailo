@@ -1,5 +1,7 @@
 export type CommitsScope = "all_time" | "last_year";
 
+export type BadgeType = "followers" | "repos" | "starred" | "repo-stars";
+
 export interface ContributionDay {
   readonly date: string; // YYYY-MM-DD
   readonly count: number;
@@ -38,7 +40,20 @@ export interface FullProfileMetrics extends ProfileOverview {
   readonly streak: StreakMetrics;
   readonly languages: readonly LanguageStat[];
   readonly recentDays: readonly ContributionDay[];
-  readonly source: "graphql" | "rest_fallback";
+  readonly source: "graphql" | "rest_fallback" | "html_snapshot_fallback";
+}
+
+export interface FallbackSnapshotPayload {
+  readonly name?: string;
+  readonly login?: string;
+  readonly pronouns?: string;
+  readonly publicRepos?: number;
+  readonly starredRepos?: number;
+  readonly repoStarsReceived?: number;
+  readonly followers?: number;
+  readonly totalCommits?: number;
+  readonly languages?: readonly LanguageStat[];
+  readonly updatedAt?: string;
 }
 
 export interface BadgeData {

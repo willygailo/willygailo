@@ -17,24 +17,27 @@ willygailo · he/him
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Poppins&size=28&duration=3500&pause=1000&color=36BCF7&center=true&vCenter=true&width=700&lines=PENTESTER+%7C+willygailo+%C2%B7+he%2Fhim;Penetration+Tester+%26+Bug+Hunter;Android+Developer+%28Kotlin+%7C+Java+%7C+C%2B%2B%29;Reverse+Engineering+%26+Security+Research;Building+Practical+Tools+%26+Automation;Always+Learning+and+Improving" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Poppins&size=22&duration=3500&pause=1000&color=36BCF7&center=true&vCenter=true&width=520&height=45&lines=PENTESTER+%7C+willygailo+%C2%B7+he%2Fhim;Penetration+Tester+%26+Bug+Hunter;Android+Developer+%28Kotlin+%7C+Java+%7C+C%2B%2B%29;Reverse+Engineering+%26+Security+Research;Building+Practical+Tools+%26+Automation;Always+Learning+and+Improving" alt="Typing SVG" />
 </p>
 <p align="center">
-<img src="https://komarev.com/ghpvc/?username=willygailo&label=Profile%20Views&color=0e75b6&style=for-the-badge" alt="Profile Views">
-<img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/followers" alt="Followers">
-<img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/repos" alt="Repositories">
-<img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/starred" alt="Stars (Starred)">
-<img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/repo-stars" alt="Repo Stars">
+  <img src="https://komarev.com/ghpvc/?username=willygailo&label=Profile%20Views&color=0e75b6&style=for-the-badge" height="28" alt="Profile Views" />
+  <img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/followers" height="28" alt="Followers" />
+  <img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/repos" height="28" alt="Repositories" />
+  <img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/starred" height="28" alt="Stars (Starred)" />
+  <img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/repo-stars" height="28" alt="Repo Stars" />
 </p>
 
 </td>
 <td width="45%" align="center" valign="middle">
 
-<img src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" width="420" height="420" alt="PENTESTER willygailo coding animation">
+<img src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" width="360" alt="PENTESTER willygailo coding animation" />
 
 </td>
 </tr>
 </table>
+
+<br />
+
 <div align="center">
 
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" height="30" alt="Python" />&nbsp;&nbsp;
@@ -68,7 +71,7 @@ willygailo · he/him
 
 </div>
 
-###
+---
 
 <div align="center">
   <h2>Featured Projects</h2>
@@ -86,42 +89,31 @@ willygailo · he/him
 
 </div>
 
-###
+---
 
 <div align="center">
   <h2>Connect with me</h2>
   <a href="mailto:gailowilly6@gmail.com" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Gmail&logo=gmail&label=&color=D14836&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="gmail logo" />
+    <img src="https://img.shields.io/static/v1?message=Gmail&logo=gmail&label=&color=D14836&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="Gmail" />
   </a>
   <a href="https://github.com/willygailo" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=GitHub&logo=github&label=&color=181717&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="github logo" />
+    <img src="https://img.shields.io/static/v1?message=GitHub&logo=github&label=&color=181717&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="GitHub" />
   </a>
 </div>
 
-###
+---
 
 <div align="center">
-  <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/stats" height="175" alt="PENTESTER willygailo GitHub Stats" />
-  <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/streak" height="175" alt="streak graph" />
-
+  <h2>GitHub Analytics</h2>
+  <p align="center">
+    <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/stats" height="175" alt="PENTESTER willygailo GitHub Stats" />
+    &nbsp;
+    <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/streak" height="175" alt="PENTESTER willygailo GitHub Streak" />
+  </p>
+  <p align="center">
+    <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/languages" height="185" alt="Top Languages by Repo" />
+  </p>
+  <p align="center">
+    <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/activity" width="100%" alt="PENTESTER's Contribution Graph" />
+  </p>
 </div>
-
-###
-<div align="center">
-
-<table>
-  <tr>
-    <td>
-      <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/languages" height="180" alt="Top Languages by Repo"/>
-    </td>
-  </tr>
-</table>
-
-</div>
-
-
-<p align="center">
-
-<img src="https://willygailo-profile-stats.willygailo.workers.dev/card/activity" alt="PENTESTER's Contribution Graph"/>
-
-</p>

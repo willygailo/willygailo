@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Fetch live GitHub profile metrics for willygailo and generate SVG/badge assets."""
+"""Fetch live GitHub profile metrics for willygailo and generate SVG/badge/snapshot assets."""
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -17,10 +20,28 @@ ASSETS_DIR = ROOT_DIR / "assets"
 GITHUB_API = "https://api.github.com"
 GRAPHQL_URL = "https://api.github.com/graphql"
 
+LANGUAGE_COLORS: dict[str, str] = {
+    "Python": "#3572A5",
+    "JavaScript": "#f1e05a",
+    "Kotlin": "#A97BFF",
+    "HTML": "#e34c26",
+    "TypeScript": "#3178c6",
+    "Java": "#b07219",
+    "C++": "#f34b7d",
+    "C": "#555555",
+    "Shell": "#89e051",
+    "PHP": "#4F5D95",
+    "CSS": "#563d7c",
+    "Go": "#00ADD8",
+    "Rust": "#dea584",
+    "Dart": "#00B4AB",
+    "Ruby": "#701516",
+}
+
 
 @dataclass(frozen=True)
 class ProfileStats:
-    """GitHub profile stats rendered in the Dracula SVG card and badges."""
+    """GitHub profile stats rendered in the Dracula SVG card, badges, and JSON snapshot."""
 
     name: str
     login: str
@@ -30,6 +51,7 @@ class ProfileStats:
     repo_stars_received: int
     total_commits: int
     followers: int
+    languages: list[dict[str, object]]
 
 
 def _request_json(
@@ -67,20 +89,41 @@ def _count_starred_rest(username: str, token: str) -> int:
     return len(items) if isinstance(items, list) else 0
 
 
-def _sum_repo_stars_rest(username: str, token: str) -> int:
-    """Sum stargazers_count across all public owned repositories."""
-    total = 0
+def _collect_repos_rest(username: str, token: str) -> tuple[int, list[dict[str, object]]]:
+    """Sum stargazers_count and aggregate primary languages across public owned repos."""
+    total_stars = 0
+    lang_counts: dict[str, int] = {}
     page = 1
     while True:
         url = f"{GITHUB_API}/users/{username}/repos?per_page=100&type=owner&page={page}"
         repos, _ = _request_json(url, token)
         if not isinstance(repos, list) or not repos:
             break
-        total += sum(int(repo.get("stargazers_count", 0)) for repo in repos)
+        for repo in repos:
+            if not isinstance(repo, dict):
+                continue
+            total_stars += int(repo.get("stargazers_count", 0) or 0)
+            lang = repo.get("language")
+            if isinstance(lang, str) and lang.strip():
+                lang_counts[lang] = lang_counts.get(lang, 0) + 1
         if len(repos) < 100:
             break
         page += 1
-    return total
+
+    total_lang_repos = sum(lang_counts.values())
+    sorted_langs = sorted(lang_counts.items(), key=lambda item: (-item[1], item[0]))
+    languages: list[dict[str, object]] = [
+        {
+            "name": name,
+            "color": LANGUAGE_COLORS.get(name, "#8be9fd"),
+            "count": count,
+            "percentage": round((count / total_lang_repos) * 100, 1)
+            if total_lang_repos > 0
+            else 0.0,
+        }
+        for name, count in sorted_langs
+    ]
+    return total_stars, languages
 
 
 def _fetch_graphql_user(username: str, token: str) -> dict | None:
@@ -94,7 +137,7 @@ def _fetch_graphql_user(username: str, token: str) -> dict | None:
         login
         pronouns
         followers { totalCount }
-        repositories(privacy: PUBLIC) { totalCount }
+        repositories(ownerAffiliations: OWNER, privacy: PUBLIC) { totalCount }
         starredRepositories { totalCount }
         contributionsCollection {
           totalCommitContributions
@@ -145,7 +188,7 @@ def fetch_profile_stats(username: str, token: str) -> ProfileStats:
         if gql_user.get("starredRepositories") is not None
         else _count_starred_rest(username, token)
     )
-    repo_stars_received = _sum_repo_stars_rest(username, token)
+    repo_stars_received, languages = _collect_repos_rest(username, token)
 
     total_commits = int(contribs.get("totalCommitContributions", 0)) + int(
         contribs.get("restrictedContributionsCount", 0)
@@ -170,6 +213,7 @@ def fetch_profile_stats(username: str, token: str) -> ProfileStats:
         repo_stars_received=repo_stars_received,
         total_commits=total_commits,
         followers=followers,
+        languages=languages,
     )
 
 
@@ -250,9 +294,37 @@ def write_badge_json(path: Path, label: str, message: str, color: str = "0e75b6"
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
+def write_snapshot_json(path: Path, stats: ProfileStats) -> None:
+    """Write the zero-API-quota fallback snapshot consumed by the Cloudflare Worker."""
+    payload = {
+        "name": stats.name,
+        "login": stats.login,
+        "pronouns": stats.pronouns,
+        "publicRepos": stats.public_repos,
+        "starredRepos": stats.starred_repos,
+        "repoStarsReceived": stats.repo_stars_received,
+        "followers": stats.followers,
+        "totalCommits": stats.total_commits,
+        "languages": stats.languages,
+        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     username = os.environ.get("GITHUB_USERNAME", "willygailo")
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN", "")
+    if not token and shutil.which("gh"):
+        try:
+            token = subprocess.run(
+                ["gh", "auth", "token"],
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=5,
+            ).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            token = ""
 
     stats = fetch_profile_stats(username, token)
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -260,12 +332,13 @@ def main() -> None:
     (ASSETS_DIR / "stats.svg").write_text(render_stats_svg(stats), encoding="utf-8")
     write_badge_json(ASSETS_DIR / "repos-badge.json", "Repositories", str(stats.public_repos))
     write_badge_json(ASSETS_DIR / "starred-badge.json", "Stars", str(stats.starred_repos))
+    write_snapshot_json(ASSETS_DIR / "profile-snapshot.json", stats)
 
     print(
         f"Updated assets for {stats.name} ({stats.login} · {stats.pronouns}): "
         f"starred={stats.starred_repos}, repos={stats.public_repos}, "
         f"repo_stars={stats.repo_stars_received}, commits={stats.total_commits}, "
-        f"followers={stats.followers}"
+        f"followers={stats.followers}, languages={len(stats.languages)}"
     )
 
 

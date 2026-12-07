@@ -1,6 +1,8 @@
-name: Update Profile Stats (Manual Fallback)
+name: Update Profile Stats Snapshot
 
 on:
+  schedule:
+    - cron: "0 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate fallback GitHub profile stats
+      - name: Generate fallback GitHub profile stats and snapshot
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: willygailo

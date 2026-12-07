@@ -14,24 +14,35 @@ export const NO_CACHE_HEADERS: Record<string, string> = {
   Expires: "0",
 };
 
-export function svgResponse(svg: string, status = 200): Response {
+/**
+ * RFC 9111 cache directives for Cloudflare Workers Caching (`cache.enabled = true`).
+ * Intentionally omits `s-maxage` and `must-revalidate` so Cloudflare keeps
+ * `stale-while-revalidate` and `stale-if-error` active on `*.workers.dev`.
+ */
+export const EDGE_CACHE_HEADERS: Record<string, string> = {
+  "Cache-Control": "public, max-age=900, stale-while-revalidate=3600, stale-if-error=86400",
+};
+
+export function svgResponse(svg: string, status = 200, cacheable = true): Response {
+  const cacheHeaders = status === 200 && cacheable ? EDGE_CACHE_HEADERS : NO_CACHE_HEADERS;
   return new Response(svg, {
     status,
     headers: {
       "Content-Type": "image/svg+xml; charset=utf-8",
       "X-Content-Type-Options": "nosniff",
-      ...NO_CACHE_HEADERS,
+      ...cacheHeaders,
     },
   });
 }
 
-export function jsonResponse(data: unknown, status = 200): Response {
+export function jsonResponse(data: unknown, status = 200, cacheable = false): Response {
+  const cacheHeaders = status === 200 && cacheable ? EDGE_CACHE_HEADERS : NO_CACHE_HEADERS;
   return new Response(JSON.stringify(data, null, 2), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "X-Content-Type-Options": "nosniff",
-      ...NO_CACHE_HEADERS,
+      ...cacheHeaders,
     },
   });
 }
