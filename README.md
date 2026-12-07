@@ -21,10 +21,10 @@ willygailo · he/him
 </p>
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=willygailo&label=Profile%20Views&color=0e75b6&style=for-the-badge" height="28" alt="Profile Views" />
-  <img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/followers" height="28" alt="Followers" />
-  <img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/repos" height="28" alt="Repositories" />
-  <img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/starred" height="28" alt="Stars (Starred)" />
-  <img src="https://willygailo-profile-stats.willygailo.workers.dev/badge/repo-stars" height="28" alt="Repo Stars" />
+  <img src="https://willygailo-profile-stats.willygailo-dev.workers.dev/badge/followers" height="28" alt="Followers" />
+  <img src="https://willygailo-profile-stats.willygailo-dev.workers.dev/badge/repos" height="28" alt="Repositories" />
+  <img src="https://willygailo-profile-stats.willygailo-dev.workers.dev/badge/starred" height="28" alt="Stars (Starred)" />
+  <img src="https://willygailo-profile-stats.willygailo-dev.workers.dev/badge/repo-stars" height="28" alt="Repo Stars" />
 </p>
 
 </td>
@@ -106,14 +106,14 @@ willygailo · he/him
 <div align="center">
   <h2>GitHub Analytics</h2>
   <p align="center">
-    <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/stats" height="175" alt="PENTESTER willygailo GitHub Stats" />
+    <img src="https://willygailo-profile-stats.willygailo-dev.workers.dev/card/stats" height="175" alt="PENTESTER willygailo GitHub Stats" />
     &nbsp;
-    <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/streak" height="175" alt="PENTESTER willygailo GitHub Streak" />
+    <img src="https://willygailo-profile-stats.willygailo-dev.workers.dev/card/streak" height="175" alt="PENTESTER willygailo GitHub Streak" />
   </p>
   <p align="center">
-    <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/languages" height="185" alt="Top Languages by Repo" />
+    <img src="https://willygailo-profile-stats.willygailo-dev.workers.dev/card/languages" height="185" alt="Top Languages by Repo" />
   </p>
   <p align="center">
-    <img src="https://willygailo-profile-stats.willygailo.workers.dev/card/activity" width="100%" alt="PENTESTER's Contribution Graph" />
+    <img src="https://willygailo-profile-stats.willygailo-dev.workers.dev/card/activity" width="100%" alt="PENTESTER's Contribution Graph" />
   </p>
 </div>
