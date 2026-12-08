@@ -2,11 +2,11 @@
   "name": "PENTESTER",
   "login": "willygailo",
   "pronouns": "he/him",
-  "publicRepos": 98,
-  "starredRepos": 111,
-  "repoStarsReceived": 79,
+  "publicRepos": 99,
+  "starredRepos": 113,
+  "repoStarsReceived": 80,
   "followers": 14,
-  "totalCommits": 100,
+  "totalCommits": 102,
   "languages": [
     {
       "name": "Python",
@@ -69,5 +69,5 @@
       "percentage": 2.8
     }
   ],
-  "updatedAt": "2026-12-07T12:19:00Z"
+  "updatedAt": "2026-12-08T10:10:36Z"
 }
