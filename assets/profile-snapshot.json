@@ -2,10 +2,10 @@
   "name": "PENTESTER",
   "login": "willygailo",
   "pronouns": "he/him",
-  "publicRepos": 109,
-  "starredRepos": 129,
-  "repoStarsReceived": 85,
-  "followers": 17,
+  "publicRepos": 110,
+  "starredRepos": 131,
+  "repoStarsReceived": 90,
+  "followers": 18,
   "totalCommits": 102,
   "languages": [
     {
@@ -25,6 +25,12 @@
       "color": "#3178c6",
       "count": 3,
       "percentage": 7.5
+    },
+    {
+      "name": "Go",
+      "color": "#00ADD8",
+      "count": 2,
+      "percentage": 5.0
     },
     {
       "name": "HTML",
@@ -51,12 +57,6 @@
       "percentage": 2.5
     },
     {
-      "name": "Go",
-      "color": "#00ADD8",
-      "count": 1,
-      "percentage": 2.5
-    },
-    {
       "name": "Java",
       "color": "#b07219",
       "count": 1,
@@ -69,17 +69,11 @@
       "percentage": 2.5
     },
     {
-      "name": "Shell",
-      "color": "#89e051",
-      "count": 1,
-      "percentage": 2.5
-    },
-    {
       "name": "Smali",
       "color": "#8be9fd",
       "count": 1,
       "percentage": 2.5
     }
   ],
-  "updatedAt": "2026-12-21T04:31:30Z"
+  "updatedAt": "2026-12-22T05:52:27Z"
 }
