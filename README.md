@@ -73,21 +73,7 @@ willygailo · he/him
 
 ---
 
-<div align="center">
-  <h2>Featured Projects</h2>
-</div>
 
-<div align="center">
-
-| Project | Stack | Highlights | Stars |
-| :--- | :---: | :--- | :---: |
-| **[Game-Launcher](https://github.com/willygailo/Game-Launcher)** | Java · C++ · Shizuku | Android 14–16 gaming performance engine with multi-layer refresh rate locking, CPU/GPU tuning, and non-root Shizuku support | [![Stars](https://img.shields.io/github/stars/willygailo/Game-Launcher?style=flat-square&color=36BCF7)](https://github.com/willygailo/Game-Launcher/stargazers) |
-| **[BETA-MANAGER](https://github.com/willygailo/BETA-MANAGER)** | Kotlin · Android | Practical Android utility for managing beta builds, configs, and app tooling | [![Stars](https://img.shields.io/github/stars/willygailo/BETA-MANAGER?style=flat-square&color=36BCF7)](https://github.com/willygailo/BETA-MANAGER/stargazers) |
-| **[Android-LibTool-New](https://github.com/willygailo/Android-LibTool-New)** | C++ · NDK | Native Android library inspection and reverse-engineering utility | [![Stars](https://img.shields.io/github/stars/willygailo/Android-LibTool-New?style=flat-square&color=36BCF7)](https://github.com/willygailo/Android-LibTool-New/stargazers) |
-| **[Open_Penetration_pentesting-main](https://github.com/willygailo/Open_Penetration_pentesting-main)** | Python · Security | Security testing and practical penetration-testing automation toolkit | [![Stars](https://img.shields.io/github/stars/willygailo/Open_Penetration_pentesting-main?style=flat-square&color=36BCF7)](https://github.com/willygailo/Open_Penetration_pentesting-main/stargazers) |
-| **[web-editor](https://github.com/willygailo/web-editor)** | TypeScript · Web | Lightweight browser-based code editor and developer workspace | [![Stars](https://img.shields.io/github/stars/willygailo/web-editor?style=flat-square&color=36BCF7)](https://github.com/willygailo/web-editor/stargazers) |
-
-</div>
 
 ---
 
