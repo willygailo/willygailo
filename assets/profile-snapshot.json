@@ -2,78 +2,78 @@
   "name": "PENTESTER",
   "login": "willygailo",
   "pronouns": "he/him",
-  "publicRepos": 112,
-  "starredRepos": 134,
-  "repoStarsReceived": 94,
+  "publicRepos": 113,
+  "starredRepos": 136,
+  "repoStarsReceived": 97,
   "followers": 21,
   "totalCommits": 113,
   "languages": [
     {
       "name": "Python",
       "color": "#3572A5",
-      "count": 20,
+      "count": 21,
       "percentage": 48.8
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "count": 6,
-      "percentage": 14.6
+      "count": 7,
+      "percentage": 16.3
     },
     {
       "name": "HTML",
       "color": "#e34c26",
       "count": 3,
-      "percentage": 7.3
+      "percentage": 7.0
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
       "count": 3,
-      "percentage": 7.3
+      "percentage": 7.0
     },
     {
       "name": "Go",
       "color": "#00ADD8",
       "count": 2,
-      "percentage": 4.9
+      "percentage": 4.7
     },
     {
       "name": "Kotlin",
       "color": "#A97BFF",
       "count": 2,
-      "percentage": 4.9
+      "percentage": 4.7
     },
     {
       "name": "C",
       "color": "#555555",
       "count": 1,
-      "percentage": 2.4
+      "percentage": 2.3
     },
     {
       "name": "C++",
       "color": "#f34b7d",
       "count": 1,
-      "percentage": 2.4
+      "percentage": 2.3
     },
     {
       "name": "Java",
       "color": "#b07219",
       "count": 1,
-      "percentage": 2.4
+      "percentage": 2.3
     },
     {
       "name": "PHP",
       "color": "#4F5D95",
       "count": 1,
-      "percentage": 2.4
+      "percentage": 2.3
     },
     {
       "name": "Smali",
       "color": "#8be9fd",
       "count": 1,
-      "percentage": 2.4
+      "percentage": 2.3
     }
   ],
-  "updatedAt": "2026-12-27T04:46:12Z"
+  "updatedAt": "2026-12-28T05:12:43Z"
 }
